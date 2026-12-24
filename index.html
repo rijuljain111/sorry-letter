@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SORRY_LETTER — Every Word Says Sorry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="portraitCanvas"></canvas>
+
+  <!-- Viewfinder Corner Brackets -->
+  <div class="hud-layer" id="hudLayer">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <div class="hud-top-left">
+      <div class="hud-title">SORRY_LETTER</div>
+      <div class="hud-meta">
+        <span id="sorryCountText">sorrys 0</span> · <span id="langCountText">langs 105</span>
+      </div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="hud-clock" id="hudClock">00:00</div>
+      <div class="hud-mode">
+        <span class="rec-dot"></span>
+        <span id="hudChapterLabel">PORTRAIT</span>
+        <span class="sep">▸</span>
+        <span id="hudToneLabel">b&amp;w</span>
+      </div>
+      <div class="hud-zoom" id="hudZoom">zoom 1.0x</div>
+    </div>
+
+    <div class="poetic-caption" id="poeticCaption">…and every word says sorry.</div>
+
+    <!-- Bottom Cinematic Chapter Bar -->
+    <div class="timeline-bar" id="timelineBar">
+      <div class="timeline-chapters">
+        <button class="chapter-btn active" data-chapter="word" type="button">WORD</button>
+        <button class="chapter-btn" data-chapter="portrait" type="button">PORTRAIT</button>
+        <button class="chapter-btn" data-chapter="eyes" type="button">EYES</button>
+        <button class="chapter-btn" data-chapter="lips" type="button">LIPS</button>
+        <button class="chapter-btn" data-chapter="sorry" type="button">SORRY</button>
+        <button class="chapter-btn" data-chapter="words" type="button">WORDS</button>
+      </div>
+      <div class="timeline-track">
+        <div class="timeline-progress" id="timelineProgress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Floating Buttons (hidden in Cinema Mode) -->
+  <div class="quick-actions" id="quickActions">
+    <button class="pill-btn" id="playPauseBtn" type="button" title="Play/Pause Reel (Space)">Play Reel</button>
+    <button class="pill-btn" id="toggleDrawerBtn" type="button" title="Settings (C)">Controls</button>
+  </div>
+
+  <!-- Collapsible Settings Drawer -->
+  <aside class="controls-drawer hidden" id="controlsDrawer">
+    <div class="drawer-header">
+      <span>SORRY_LETTER Controls</span>
+      <button class="icon-close" id="closeDrawerBtn" type="button" aria-label="Close controls">✕</button>
+    </div>
+
+    <input type="file" id="fileInput" accept="image/*" hidden />
+    <div class="drawer-btn-row">
+      <button class="btn-solid" id="uploadBtn" type="button">Upload Photo</button>
+      <button class="btn-outline" id="downloadBtn" type="button" disabled>Save PNG</button>
+    </div>
+
+    <label class="control-item">
+      <div class="control-label">
+        <span>Text Density</span>
+        <strong id="densityVal">260 cols</strong>
+      </div>
+      <input type="range" id="densitySlider" min="160" max="360" step="10" value="260" />
+    </label>
+
+    <label class="control-item">
+      <div class="control-label">
+        <span>Brightness Boost</span>
+        <strong id="brightnessVal">1.25x</strong>
+      </div>
+      <input type="range" id="brightnessSlider" min="0.8" max="2.0" step="0.05" value="1.25" />
+    </label>
+
+    <label class="control-item">
+      <div class="control-label">
+        <span>Zoom Power</span>
+        <strong id="zoomVal">5.5x</strong>
+      </div>
+      <input type="range" id="zoomSlider" min="2" max="10" step="0.5" value="5.5" />
+    </label>
+
+    <div class="control-item">
+      <span class="control-label">Tone</span>
+      <div class="segmented" role="group" aria-label="Tone mode">
+        <button class="seg-btn active" data-tone="bw" type="button">B&amp;W</button>
+        <button class="seg-btn" data-tone="sepia" type="button">Sepia</button>
+        <button class="seg-btn" data-tone="color" type="button">Color</button>
+      </div>
+    </div>
+
+    <label class="control-item">
+      <span class="control-label">Caption Text</span>
+      <input type="text" id="captionInput" value="…and every word says sorry." maxlength="60" />
+    </label>
+
+    <button class="btn-outline full" id="cinemaBtn" type="button">
+      Cinema / Record Mode <kbd>H</kbd>
+    </button>
+
+    <p class="hint-text">
+      Move mouse to zoom · <kbd>Space</kbd> play/pause · <kbd>C</kbd> controls · <kbd>H</kbd> hide UI
+    </p>
+  </aside>
+
+  <!-- Welcome / Upload Overlay -->
+  <div class="drop-overlay" id="dropOverlay">
+    <div class="drop-card">
+      <div class="eyebrow">SORRY_LETTER · 100+ LANGUAGES</div>
+      <h1>…and every word says sorry.</h1>
+      <p>
+        Upload any portrait photo. It will be rebuilt strictly out of
+        <strong>"I'm sorry"</strong> written thousands of times in
+        <strong>100+ real world languages</strong>.
+      </p>
+      <button class="btn-hero" id="heroUploadBtn" type="button">Upload Portrait Photo</button>
+      <span class="drop-hint">or drag &amp; drop an image anywhere · 100% client-side, no API key</span>
+    </div>
+  </div>
+
+  <!-- Cinema Mode Toast -->
+  <div class="toast hidden" id="toast">
+    Cinema Mode active — press <kbd>H</kbd> or <kbd>Esc</kbd> to show controls
+  </div>
+
+  <!-- Render Status Pill -->
+  <div class="render-pill hidden" id="renderPill">Weaving sorrys…</div>
+
+  <script src="languages.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
